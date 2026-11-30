@@ -171,6 +171,17 @@ describe('conversion controller', () => {
       expect(res.status).toBe(200);
     });
 
+    it('should keep YAML 1.1 ambiguous strings as strings', async () => {
+      const titles = ['1', '0', '1.0', '+1', '01', '0x1', '0b1', '1_0', 'yes', 'YES', 'on', 'no', 'OFF', ' 1', '1 '];
+      const data = { data: { buttons: titles.map((title) => ({ title })) } };
+      const res = await request(app).post('/conversion/json_to_yaml_data').send(data);
+
+      const parsed = parse(res.body.yaml as string, { version: '1.1' });
+
+      expect(parsed).toEqual(data.data);
+      expect(res.status).toBe(200);
+    });
+
     it('should fallback to default stringify when error occurs', async () => {
       (stringify as any)
         .mockImplementationOnce(() => {
