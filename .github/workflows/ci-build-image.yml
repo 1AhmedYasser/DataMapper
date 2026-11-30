@@ -5,7 +5,7 @@ on:
     branches:
       - v3.3.3
     paths:
-      - ".env.image"
+      - '.env.image'
 
 jobs:
   PackageDeploy:
